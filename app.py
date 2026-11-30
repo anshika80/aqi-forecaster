@@ -27,14 +27,26 @@ FRIENDLY = {
 
 @st.cache_resource
 def load_assets():
-    model = XGBRegressor()
-    model.load_model("xgb_model.json")
     df = pd.read_csv("features.csv", index_col=0, parse_dates=True)
+    target = df["target"]
     features = df.drop(columns="target")
-    # Same time-based 80/20 split as in the notebook
-    test = features.iloc[int(len(features) * 0.8):]
-    return model, test, shap.TreeExplainer(model)
 
+    # Same time-based 80/20 split as in the notebook
+    split = int(len(features) * 0.8)
+    train_X, train_y = features.iloc[:split], target.iloc[:split]
+    test = features.iloc[split:]
+
+    # Retrain with the same settings used in the notebook
+    model = XGBRegressor(
+        n_estimators=400,
+        learning_rate=0.05,
+        max_depth=4,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        random_state=42,
+    )
+    model.fit(train_X, train_y)
+    return model, test, shap.TreeExplainer(model)
 
 def category(aqi):
     if aqi <= 50: return "Good"
