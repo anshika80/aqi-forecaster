@@ -1,0 +1,4 @@
+Model,RMSE,MAE,R2
+Persistence (tomorrow = today),45.0,31.47,0.84
+Linear Regression,37.27,27.51,0.89
+XGBoost,32.57,23.84,0.92
