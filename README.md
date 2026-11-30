@@ -4,8 +4,6 @@ Next-day air quality forecasting for Delhi using XGBoost, explained with SHAP, w
 
 **Live demo:** https://aqi-forecaster-nvs3nsps3emhmytaqmmtkn.streamlit.app
 
-![App screenshot](app_screenshot.png)
-
 ## Problem
 Delhi suffers from severe air pollution every winter. A forecast that only gives a number is less useful than one that also explains why air quality is expected to worsen. This project predicts tomorrow's AQI, shows which factors drive the prediction, and turns the result into a short health advisory.
 
